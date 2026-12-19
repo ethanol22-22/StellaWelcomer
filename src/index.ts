@@ -15,6 +15,33 @@ const app = new App({
         }
     });
 
+    app.message('Pizza', async ({message, say}) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say('Pizza? I LOVE PIZZA! <@${message.user}> YUM YUM YUM YUMMY')
+        }
+    })
+
+    app.message('Salad', async ({message, say}) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say('Salad? That is a great power food')
+        }
+    })
+    app.command('/food', async ({ command, ack, respond }) => {
+        await ack();
+
+        await respond(`FOOD WHERE! I'M SO HUNGRY FOR PIZZA!!!`)
+    })
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!')
