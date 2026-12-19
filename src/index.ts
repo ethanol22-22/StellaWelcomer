@@ -22,7 +22,7 @@ const app = new App({
             message.subtype === 'file_share' ||
             message.subtype === 'thread_broadcast'
         ) {
-            await say('Pizza? I LOVE PIZZA! <@${message.user}> YUM YUM YUM YUMMY')
+            await say('Pizza? I LOVE PIZZA! YUM YUM YUM YUMMY')
         }
     })
 
